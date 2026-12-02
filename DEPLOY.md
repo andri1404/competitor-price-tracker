@@ -33,6 +33,13 @@ Arsitektur serverless untuk demo publik / portofolio:
 
 ## Langkah 2 — Secret GitHub Actions
 
+> ⚠️ **Catatan (status akun):** GitHub Actions di akun pengguna ini sedang
+> terkunci masalah billing ("account is locked due to a billing issue").
+> Buka [github.com/settings/billing](https://github.com/settings/billing),
+> selesaikan pembayaran/metode pembayarannya, lalu aktifkan kembali
+> trigger `schedule`/`push` di `.github/workflows/` (komentar di file
+> menunjukkan caranya). Sebelum itu, workflow hanya bisa dipicu manual.
+
 Repo → **Settings → Secrets and variables → Actions → New repository secret**:
 - Name: `DATABASE_URL`
 - Value: connection string Neon dari langkah 1.

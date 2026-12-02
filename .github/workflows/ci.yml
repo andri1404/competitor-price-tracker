@@ -1,9 +1,15 @@
 name: CI
 
+# CATATAN: trigger push/pull_request sengaja dinonaktifkan untuk sementara
+# karena GitHub Actions di akun ini terkunci masalah billing
+# ("account is locked due to a billing issue" — atur di
+# github.com/settings/billing). Setelah selesai, kembalikan blok trigger:
+#   on:
+#     push:
+#       branches: [main]
+#     pull_request:
 on:
-  push:
-    branches: [main]
-  pull_request:
+  workflow_dispatch:
 
 jobs:
   test:

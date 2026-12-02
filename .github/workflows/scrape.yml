@@ -4,10 +4,17 @@ name: Scrape harian
 # Hasil tersimpan ke PostgreSQL cloud (DATABASE_URL secret = mis. Neon),
 # laporan Excel diunggah sebagai artifact run.
 # Jalankan manual kapan saja dari tab Actions -> Run workflow.
+#
+# CATATAN: cron sengaja dinonaktifkan sementara karena GitHub Actions di
+# akun ini terkunci masalah billing ("account is locked due to a billing
+# issue" — atur di github.com/settings/billing). Setelah selesai,
+# kembalikan blok berikut:
+#   on:
+#     schedule:
+#       - cron: "30 23 * * *"
+#     workflow_dispatch:
 
 on:
-  schedule:
-    - cron: "30 23 * * *"
   workflow_dispatch:
 
 jobs:
