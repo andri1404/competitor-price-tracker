@@ -19,3 +19,5 @@ output/
 # Artefak dev
 inspect_*.html
 .pytest_cache/
+
+.vercel

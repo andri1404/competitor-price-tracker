@@ -1,0 +1,16 @@
+# Jangan di-upload ke Vercel
+.venv
+pgsql
+pgsql-data
+.work
+output
+logs
+.pytest_cache
+.git
+tests
+.github
+scripts
+inspect_*.html
+*.xlsx
+.env
+.env.*

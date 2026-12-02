@@ -41,9 +41,9 @@ Ringkasan proyek siap tempel (Bahasa Inggris + Indonesia).
 
 ## Link yang dicantumkan
 
-- **Live demo:** `https://<nama-proyek>.vercel.app/` (isi setelah deploy)
-- **Dashboard API:** `https://<nama-proyek>.vercel.app/docs`
-- **Repo:** `https://github.com/andri1404/competitor-price-tracker`
+- **Live demo:** https://competitor-price-tracker-indol.vercel.app/
+- **Dashboard API:** https://competitor-price-tracker-indol.vercel.app/docs
+- **Repo:** https://github.com/andri1404/competitor-price-tracker
 
 ## Tips tampil di Upwork
 
