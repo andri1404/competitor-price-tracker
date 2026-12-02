@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+
+# Data & binary (besar, tidak masuk git)
+pgsql/
+pgsql-data/
+.work/
+logs/
+output/
+*.xlsx
+
+# Kredensial
+.env
+
+# Artefak dev
+inspect_*.html
+.pytest_cache/

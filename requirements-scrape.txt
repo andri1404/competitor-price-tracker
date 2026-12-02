@@ -1,0 +1,9 @@
+# Dependensi scraper & pengembangan (TIDAK dipakai Vercel).
+# Pasang bersama requirements.txt untuk pengembangan lokal:
+#   pip install -r requirements.txt -r requirements-scrape.txt
+
+requests>=2.32
+beautifulsoup4>=4.12
+lxml>=5.3
+playwright>=1.49
+pytest>=8.3

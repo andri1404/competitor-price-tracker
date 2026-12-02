@@ -1,0 +1,53 @@
+name: Scrape harian
+
+# Menjalankan scraper pesaing setiap hari pukul 06:30 WIB (23:30 UTC).
+# Hasil tersimpan ke PostgreSQL cloud (DATABASE_URL secret = mis. Neon),
+# laporan Excel diunggah sebagai artifact run.
+# Jalankan manual kapan saja dari tab Actions -> Run workflow.
+
+on:
+  schedule:
+    - cron: "30 23 * * *"
+  workflow_dispatch:
+
+jobs:
+  scrape:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      # Kosong bila secret belum di-set -> langkah scrape dilewati.
+      DB_URL: ${{ secrets.DATABASE_URL }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install dependencies
+        run: |
+          pip install -r requirements.txt -r requirements-scrape.txt
+          python -m playwright install chromium --with-deps
+      - name: Cek secret DATABASE_URL
+        run: |
+          if [ -z "$DB_URL" ]; then
+            echo "DATABASE_URL secret belum di-set — scrape dilewati."
+            echo "Buka Settings > Secrets and variables > Actions, tambah secret"
+            echo "DATABASE_URL dengan connection string PostgreSQL cloud (mis. Neon)."
+          fi
+      - name: Init schema database (sekali saja, aman diulang)
+        if: env.DB_URL != ''
+        run: python -m price_tracker init-db
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+      - name: Jalankan scrape + laporan Excel
+        if: env.DB_URL != ''
+        run: python -m price_tracker scrape
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+      - name: Upload laporan Excel
+        if: env.DB_URL != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: laporan-excel-${{ github.run_id }}
+          path: output/*.xlsx
+          retention-days: 30

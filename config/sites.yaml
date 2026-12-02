@@ -1,0 +1,46 @@
+# =============================================================
+# Konfigurasi toko pesaing yang di-scrape.
+# Tambah/edit toko di sini tanpa mengubah kode; adapter scraper
+# mendaftar di price_tracker/scraping/registry.py.
+#
+# engine:
+#   - http      : halaman dirender server (Montblanc) — cepat
+#   - playwright : halaman dirender JavaScript — butuh headless browser
+# =============================================================
+
+stores:
+  - slug: tissot
+    name: Tissot
+    base_url: https://www.tissotwatches.com
+    engine: playwright
+    currency: USD
+    categories:
+      - key: watches
+        name: Jam Tangan
+        listing_url: https://www.tissotwatches.com/en-us/collection.html
+
+  - slug: montblanc
+    name: Montblanc
+    base_url: https://www.montblanc.com
+    engine: http
+    currency: USD
+    categories:
+      - key: watches
+        name: Jam Tangan
+        listing_url: https://www.montblanc.com/en-us/watches
+      - key: leather-goods
+        name: Barang Kulit
+        listing_url: https://www.montblanc.com/en-us/leather-goods
+
+  - slug: watches_com
+    name: Watches.com
+    base_url: https://www.watches.com
+    engine: playwright
+    currency: USD
+    categories:
+      - key: watches-men
+        name: Jam Tangan Pria
+        listing_url: https://www.watches.com/collections/mens-watches
+      - key: watches-women
+        name: Jam Tangan Wanita
+        listing_url: https://www.watches.com/collections/womens-watches
