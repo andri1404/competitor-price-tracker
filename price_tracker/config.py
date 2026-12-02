@@ -93,6 +93,10 @@ def load_settings() -> Settings:
     db_password = _env("DB_PASSWORD", "price_tracker")
 
     database_url = _env("DATABASE_URL")
+    if database_url and "://" in database_url and "+" not in database_url.split("://", 1)[0]:
+        # Connection string standar (mis. dari Neon/Supabase) memakai skema
+        # "postgresql://"; SQLAlchemy perlu driver eksplisit.
+        database_url = database_url.replace("postgresql://", "postgresql+psycopg2://", 1)
     demo_mode = False
     if not database_url:
         if (PROJECT_ROOT / ".env").exists():
